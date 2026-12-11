@@ -61,12 +61,26 @@ a { color: var(--accent); text-underline-offset: 3px; }
   border-bottom: 1px solid var(--header-line);
 }
 .nav { display: flex; align-items: center; gap: 1.25rem; min-height: var(--header-h); }
-.brand { font: 700 1.2rem var(--serif); color: var(--ink); text-decoration: none; white-space: nowrap; }
+.brand { font: 700 1.2rem var(--serif); color: var(--ink); text-decoration: none; white-space: nowrap; display: grid; align-items: center; }
+/* Both labels share one cell, so swapping them never shifts the bar */
+.brand > span { grid-area: 1 / 1; transition: opacity .2s ease; }
+.brand-mono { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 9px; background: var(--ink); color: var(--surface); font-size: 1rem; opacity: 0; }
+.brand.is-compact .brand-mono { opacity: 1; }
+.brand.is-compact .brand-name { opacity: 0; }
 .nav nav { margin-left: auto; min-width: 0; }
 .nav nav ul { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; }
 .nav nav a { display: block; padding: .35rem .7rem; border-radius: 999px; font-size: .9rem; color: var(--text); text-decoration: none; white-space: nowrap; }
 .nav nav a:hover { background: var(--hover); }
 .nav nav a.active { background: var(--accent-soft); color: var(--accent-dark); font-weight: 600; }
+.menu-toggle { display: none; width: 44px; height: 44px; padding: 0; place-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; color: var(--ink); cursor: pointer; }
+.menu-toggle span, .menu-toggle span::before, .menu-toggle span::after { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .2s ease; }
+.menu-toggle span { position: relative; }
+.menu-toggle span::before, .menu-toggle span::after { content: ""; position: absolute; left: 0; }
+.menu-toggle span::before { transform: translateY(-6px); }
+.menu-toggle span::after { transform: translateY(6px); }
+.menu-open .menu-toggle span { background: transparent; }
+.menu-open .menu-toggle span::before { transform: rotate(45deg); }
+.menu-open .menu-toggle span::after { transform: rotate(-45deg); }
 
 /* Buttons and chips */
 .btn, .chip {
@@ -183,6 +197,14 @@ figcaption { margin-top: .6rem; font-size: .85rem; color: var(--muted); }
   .nav nav { order: 3; width: 100%; margin-top: .35rem; }
   .nav-cta { margin-left: auto; }
   :root { --header-h: 100px; }
+
+  :root.has-menu { --header-h: 64px; }
+  .has-menu .nav { flex-wrap: nowrap; padding-block: 0; gap: .6rem; }
+  .has-menu .menu-toggle { display: grid; }
+  .has-menu .nav nav { display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: .5rem .875rem .875rem; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-up); }
+  .has-menu .menu-open nav { display: block; }
+  .has-menu .nav nav ul { flex-direction: column; overflow: visible; }
+  .has-menu .nav nav a { padding: .7rem .9rem; border-radius: 10px; font-size: 1rem; }
 }
 
 @media (max-width: 600px) {

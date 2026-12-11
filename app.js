@@ -87,17 +87,47 @@
     window.print();
   });
 
-  /* ---------- Scroll spy ---------- */
+  /* ---------- Mobile menu ---------- */
   var header = document.querySelector('.site-header');
+  var toggle = header.querySelector('.menu-toggle');
+
+  // Without JavaScript the links stay visible in a row, so collapse them only now
+  document.documentElement.classList.add('has-menu');
+
+  function setMenu(open) {
+    header.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  toggle.addEventListener('click', function () {
+    var open = !header.classList.contains('menu-open');
+    setMenu(open);
+    if (open) header.querySelector('nav a').focus({ preventScroll: true });
+  });
+  // Close after choosing a link, tapping elsewhere or pressing Escape
+  document.addEventListener('click', function (event) {
+    if (!toggle.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape' || !header.classList.contains('menu-open')) return;
+    setMenu(false);
+    toggle.focus();
+  });
+
+  /* ---------- Scroll spy ---------- */
   var links = Array.prototype.slice.call(document.querySelectorAll('.site-header nav a'));
   var sections = links.map(function (a) {
     return document.getElementById(a.getAttribute('href').slice(1));
   });
+  var brand = header.querySelector('.brand');
+  var title = document.querySelector('h1');
   var current = null;
   var queued = false;
 
   function spy() {
     queued = false;
+    // Monogram while the large name is on screen, full name after it scrolls away
+    brand.classList.toggle('is-compact', title.getBoundingClientRect().bottom > header.offsetHeight);
     var line = header.offsetHeight + window.innerHeight * 0.25;
     var active = null;
 
@@ -116,12 +146,6 @@
     if (current) {
       current.classList.add('active');
       current.setAttribute('aria-current', 'location');
-      // Keep the active link visible in the scrollable mobile nav
-      var list = current.closest('ul');
-      var a = current.getBoundingClientRect();
-      var b = list.getBoundingClientRect();
-      if (a.left < b.left) list.scrollLeft -= b.left - a.left;
-      else if (a.right > b.right) list.scrollLeft += a.right - b.right;
     }
   }
 
