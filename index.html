@@ -50,7 +50,7 @@
         "url": "https://jainmayanka.github.io/",
         "name": "Mayank Jain — Full Stack & AI Engineer (jainmayanka)",
         "inLanguage": "en",
-        "dateModified": "2026-12-14T14:43:21+00:00",
+        "dateModified": "2026-12-14T15:12:01+00:00",
         "mainEntity": { "@id": "https://jainmayanka.github.io/#person" }
       },
       {
@@ -178,10 +178,8 @@
           <ul class="bullets">
             <li data-domains="backend fullstack"><span class="tag">System Ownership</span> Owned end-to-end delivery of an event-driven Mobile Device Management (MDM) platform serving <strong>1,000+ devices</strong> (Node.js, GraphQL, DynamoDB, RabbitMQ, Next.js, AWS), partnering with product and engineering leads from design doc to production rollout.</li>
             <li data-domains="ai backend"><span class="tag">AI Code Agent</span> Engineered and shipped a GitHub PR review agent (Python, FastAPI, LLM tool calling) performing automated first-pass diff reviews on <strong>~100 PRs/month</strong> at <strong>~7s per review</strong>, achieving a <strong>78% engineer comment acceptance rate</strong> in a 50-PR evaluation.</li>
-            <li data-domains="ai backend"><span class="tag">RAG Retrieval</span> Built a retrieval pipeline (Python, FastAPI, LangChain, FAISS) that indexes web sources to ground sales prospect research.</li>
-            <li data-domains="ai"><span class="tag">Outreach Agent</span> Built an LLM drafting agent on that pipeline that writes prospect briefs for <strong>50–300 contacts per cycle</strong>, cutting research time by <strong>83% (30 → 5 min per contact)</strong>.</li>
-            <li data-domains="ai backend"><span class="tag">AI Cost Control</span> Added response caching and output-token limits to LLM API calls, reducing projected inference spend from <strong>$80 to $50/day</strong>.</li>
-            <li data-domains="ai"><span class="tag">AI Safety</span> Hardened production prompts and input/output validation against prompt injection and jailbreaks, passing <strong>8/8 adversarial security tests</strong>.</li>
+            <li data-domains="ai backend"><span class="tag">RAG Outreach Agent</span> Built a retrieval pipeline (Python, FastAPI, LangChain, FAISS) that indexes web sources, and an LLM drafting agent on it that writes prospect briefs for <strong>50–300 contacts per cycle</strong>, cutting research time by <strong>83% (30 → 5 min per contact)</strong>.</li>
+            <li data-domains="ai backend"><span class="tag">Support Chat Agent</span> Designed and prototyped a support chat agent targeting <strong>100k questions/day</strong> at <strong>p95 latency ≤3s</strong>, using response caching and output-token limits to reduce projected inference spend from <strong>$80 to $50/day</strong>. Hardened its prompts and input/output validation against prompt injection and jailbreaks, passing <strong>8/8 adversarial security tests</strong>.</li>
             <li data-domains="backend"><span class="tag">Distributed Queues</span> Transitioned classic mirrored RabbitMQ queues to <strong>Raft-based quorum queues</strong> to prevent message loss during traffic-spike node failures across a <strong>90M events/month</strong> pipeline, cutting async latency by <strong>25%</strong>.</li>
             <li data-domains="backend"><span class="tag">Database Scale</span> Redesigned sequential GraphQL resolvers into a <strong>DynamoDB single-table schema</strong> with partition-key batching to eliminate N+1 database roundtrips, dropping API latency by <strong>40%</strong>.</li>
             <li data-domains="fullstack backend"><span class="tag">Video Streaming</span> Built the AquaX Instant Replay portal (Next.js, Node.js), streaming per-device <strong>AWS Kinesis Video Streams</strong> through an HLS pipeline to cut session load time to <strong>&lt;3 seconds</strong> and video review time by <strong>40%</strong>.</li>
