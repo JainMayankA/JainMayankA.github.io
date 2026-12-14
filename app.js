@@ -18,7 +18,7 @@
     var phone = document.getElementById('phone-chip');
     var usPhone = '(682) 279-1737';
 
-    badge.textContent = 'Tempe, AZ · H1B';
+    badge.textContent = 'Tempe, AZ · H1B · Open to Relocation';
     phone.querySelector('.chip-text').textContent = usPhone;
     phone.setAttribute('data-copy', usPhone);
     phone.setAttribute('aria-label', 'Copy phone number ' + usPhone);
